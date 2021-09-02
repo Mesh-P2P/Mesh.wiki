@@ -44,10 +44,10 @@ Distance increases each hop
 If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0
 ### Connect (Type 4.0)
 #### Request:
-| Byte      | 0       | 1-2    | 3-n |
-|-----------|---------|--------|-----|
-| Content   | Type    | Port   | IP  |
-| Data type | UInt8   | UInt16 | IP  |
+| Byte      | 0       | 1-16 | 16-17  | 18-n |
+|-----------|---------|------|--------|------|
+| Content   | Type    | UUID | Port   | IP   |
+| Data type | UInt8   | UUID | UInt16 | IP   |
 #### Response:
 | Byte      | 0-1    | 2-n |
 |-----------|--------|-----|
