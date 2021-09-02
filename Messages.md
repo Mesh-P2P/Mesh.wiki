@@ -19,21 +19,29 @@
 |-----------|---------|
 | Content   | Message | 
 | Data type | UInt8   |
+
+if it responds to a forwarded message, the response is forwarded to the sender 
 ## Broadcast (Type 3)
 | Byte      | 0     | 1       | 2-3    | 4       | 5-n          |
 |-----------|-------|---------|--------|---------|--------------|
 | Content   | TTL   | respond | ID     | SubType | SubType Data |
 | Data type | UInt8 | boolean | UInt16 | UInt8   |              |
+
+Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0
 ### Referral (Type 3.0) (respond = false)
 | Byte      | 0-15 | 16       |
 |-----------|------|----------|
 | Content   | UUID | Distance |
 | Data type | UUID | UInt8    |
+
+Distance increases each hop
 ## Route (Type 4)
-| Byte      | 0     | 1-16     | 2-3    | 4       | 5-n          |
+| Byte      | 0     | 1-16     | 17-18  | 19      | 10-n         |
 |-----------|-------|----------|--------|---------|--------------|
 | Content   | TTL   | Receiver | ID     | SubType | SubType Data |
 | Data type | UInt8 | UUID     | UInt16 | UInt8   |              |
+
+If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0
 ### Connect (Type 4.0)
 #### Request:
 | Byte      | 0       | 1-2    | 3-n |
@@ -79,3 +87,5 @@
 |-----------|-------|----------|--------|---------|
 | Content   | TTL   | Receiver | ID     | Packet  |
 | Data type | UInt8 | UUID     | UInt16 |         |
+
+Tunnels are like Route messages, but the Path persists until it is closed, all messages after the first are treated as responses.
