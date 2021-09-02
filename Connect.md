@@ -1,10 +1,11 @@
 ## Hole Punching
 1. The A sends a connect message for B
-2. if B can't connect via the specified type
+2. (optional) if unauthorized it responds with Err Unauthorized
+3. if B can't connect via the specified type
    1. B responds with Err Unsupported Type and the supported type
    2. A resends the message with a supported type
-3. B sends its Port and IP back
-4. B tries to connect to A and A tries to connect to B
+4. B sends its Port and IP back
+5. B tries to connect to A and A tries to connect to B
 ## SSL
 A takes the role of the client, B the role of the server
 1. TLS Handshake without any certificates but signed by the server
