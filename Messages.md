@@ -29,10 +29,10 @@ if it responds to a forwarded message, the response is forwarded to the sender
 
 Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0
 ### Referral (Type 3.0) (respond = false)
-| Byte      | 0-15 | 16       |
-|-----------|------|----------|
-| Content   | UUID | Distance |
-| Data type | UUID | UInt8    |
+| Byte      | 0-15 | 16       | 17                          |
+|-----------|------|----------|-----------------------------|
+| Content   | UUID | Distance | remove (if exists its true) |
+| Data type | UUID | UInt8    | boolean                     |
 
 Distance increases each hop
 ## Route (Type 4)
