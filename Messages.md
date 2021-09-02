@@ -9,27 +9,32 @@
 |-----------|--------|---------|
 | Content   | Status | Message | 
 | Data type | UInt8  | UInt8   |
-## Response (Type 1)
+## Config (Type 1)
+| Byte      | 0-n                |
+|-----------|--------------------|
+| Content   | connection options |
+| Data type | JSON               |
+## Response (Type 2)
 | Byte      | 0-n     |
 |-----------|---------|
 | Content   | Message | 
 | Data type | UInt8   |
-## Broadcast (Type 2)
+## Broadcast (Type 3)
 | Byte      | 0     | 1       | 2-3    | 4       | 5-n          |
 |-----------|-------|---------|--------|---------|--------------|
 | Content   | TTL   | respond | ID     | SubType | SubType Data |
 | Data type | UInt8 | boolean | UInt16 | UInt8   |              |
-### Referral (Type 2.0) (respond = false)
+### Referral (Type 3.0) (respond = false)
 | Byte      | 0-15 | 16       |
 |-----------|------|----------|
 | Content   | UUID | Distance |
 | Data type | UUID | UInt8    |
-## Route (Type 3)
+## Route (Type 4)
 | Byte      | 0     | 1-16     | 2-3    | 4       | 5-n          |
 |-----------|-------|----------|--------|---------|--------------|
 | Content   | TTL   | Receiver | ID     | SubType | SubType Data |
 | Data type | UInt8 | UUID     | UInt16 | UInt8   |              |
-### Connect (Type 3.0)
+### Connect (Type 4.0)
 #### Request:
 | Byte      | 0       | 1-2    | 3-n |
 |-----------|---------|--------|-----|
@@ -40,7 +45,7 @@
 |-----------|--------|-----|
 | Content   | Port   | IP  |
 | Data type | UInt16 | IP  |
-### Contact Request (Type 3.1)
+### Contact Request (Type 4.1)
 **encrypted with preshared key**
 #### Request:
 | Byte      | 0-15 | 16-n       |
@@ -69,7 +74,7 @@
 | Content   | IP      | 
 | Data type | IPv6    |
 # Officially recognized types of various Mesh-based programs/standards
-## Tunnel (Type 4)
+## Tunnel (Type 5)
 | Byte      | 0     | 1-16     | 2-3    | 4-n     |
 |-----------|-------|----------|--------|---------|
 | Content   | TTL   | Receiver | ID     | Packet  |
