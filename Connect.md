@@ -1,6 +1,6 @@
 ## Hole Punching
 1. The A sends a connect message for B
-2. (optional) if unauthorized it responds with Err Unauthorized
+2. (optional) if unauthorized B responds with Err Unauthorized
 3. if B can't connect via the specified type
    1. B responds with Err Unsupported Type and the supported type
    2. A resends the message with a supported type
