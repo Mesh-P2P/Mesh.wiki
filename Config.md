@@ -1,7 +1,9 @@
 ## Options
  - Max bandwidth (excluding direct)
- - [Distances](#distances)
+ - [Distances](#distances) (array)
  - UUIDs
+ - Supported Message types (array)
+ - Supported Standard versions (array)
 ## Distances
 ### Distance change
 Getting new distance:
