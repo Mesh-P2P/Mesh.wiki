@@ -24,6 +24,17 @@
 |-----------|------|----------------------------|
 | Content   | UUID | Distance (FF for disabled) |
 | Data type | UUID | UInt8                      |
+### Distance without self (Type 1.2)
+#### Request:
+| Byte      | 0-15 |
+|-----------|------|
+| Content   | UUID |
+| Data type | UUID |
+#### Response:
+| Byte      | 0        |
+|-----------|----------|
+| Content   | Distance |
+| Data type | UInt8    |
 ## Response (Type 2)
 | Byte      | 0-n     |
 |-----------|---------|
