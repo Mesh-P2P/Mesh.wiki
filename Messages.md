@@ -20,10 +20,10 @@
 | Content   | connection options |
 | Data type | JSON               |
 ### Distance (Type 1.1)
-| Byte      | 0-15 | 16                         |
-|-----------|------|----------------------------|
-| Content   | UUID | Distance (FF for disabled) |
-| Data type | UUID | UInt8                      |
+| Byte      | 0-15 | 16                        |
+|-----------|------|---------------------------|
+| Content   | UUID | Distance (FF for removed) |
+| Data type | UUID | UInt8                     |
 ### Distance without self (Type 1.2)
 #### Request:
 | Byte      | 0-15 |
