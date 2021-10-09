@@ -1,14 +1,21 @@
 # Default
-## All
+## All (except response)
 | Byte      | 0      | 1     | 2     | 3-n       |
 |-----------|--------|-------|-------|-----------|
 | Content   | Length | ID    | Type  | Type Data |
 | Data type | UInt8  | UInt8 | UInt8 |           |
+## Response
+| Byte      | 0      | 1                          | 2-n     |
+|-----------|--------|----------------------------|---------|
+| Content   | Length | ID of Message responded to | Message | 
+| Data type | UInt8  | UInt8                      |         |
+
+if it responds to a forwarded message, the response is forwarded to the sender 
 ## Direct (Type 0)
 | Byte      | 0      | 1-n     |
 |-----------|--------|---------|
 | Content   | Status | Message | 
-| Data type | UInt8  | UInt8   |
+| Data type | UInt8  |         |
 ## [Config](config) (Type 1)
 | Byte      | 0       | 1-n                |
 |-----------|---------|--------------------|
@@ -35,28 +42,38 @@
 |-----------|----------|
 | Content   | Distance |
 | Data type | UInt8    |
-## Response (Type 2)
-| Byte      | 0-n     |
-|-----------|---------|
-| Content   | Message | 
-| Data type | UInt8   |
-
-if it responds to a forwarded message, the response is forwarded to the sender 
 ## Broadcast (Type 3)
-| Byte      | 0     | 1       | 2-3    | 4       | 5-n          |
-|-----------|-------|---------|--------|---------|--------------|
-| Content   | TTL   | respond | ID     | SubType | SubType Data |
-| Data type | UInt8 | boolean | UInt16 | UInt8   |              |
+#### Request:
+| Byte      | 0     | 1       | 2-n          |
+|-----------|-------|---------|--------------|
+| Content   | TTL   | SubType | SubType Data |
+| Data type | UInt8 | UInt8   |              |
+#### Response:
+| Byte      | 0                    | 1-n        | n-(n+1)              | n-m        |...|
+|-----------|----------------------|------------|----------------------|------------|---|
+| Content   | Length of response a | Response a | Length of response b | Response b |...|
+| Data type | UInt8                | Response   | UInt8                | Response   |...|
 
-Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0
+Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0.
+A node responds with all unique response it got plus its own.
+If the same message is received a short time after the first time getting it (has the same hash), it is ignored (empty response)
 ## Route (Type 4)
-| Byte      | 0     | 1-16     | 17-18  | 19      | 10-n         |
-|-----------|-------|----------|--------|---------|--------------|
-| Content   | TTL   | Receiver | ID     | SubType | SubType Data |
-| Data type | UInt8 | UUID     | UInt16 | UInt8   |              |
+#### Request:
+| Byte      | 0     | 1-16     | 17      | 18-n         |
+|-----------|-------|----------|---------|--------------|
+| Content   | TTL   | Receiver | SubType | SubType Data |
+| Data type | UInt8 | UUID     | UInt8   |              |
+#### Response:
+| Byte      | 0                    | 1-n        | n-(n+1)              | n-m        |...|
+|-----------|----------------------|------------|----------------------|------------|---|
+| Content   | Length of response a | Response a | Length of response b | Response b |...|
+| Data type | UInt8                | Response   | UInt8                | Response   |...|
 
-If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0
+If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0.
+An empty response means that TTL reached 0 before getting to the Receiver, a node responds with all unique response it got.
+If the same message is received a short time after the first time getting it (has the same hash), it is ignored (empty response)
 ### [Connect](connect) (Type 4.0)
+**encrypted with RSA**
 #### Request:
 | Byte      | 0       | 1-16 | 16-17  | 18-n |
 |-----------|---------|------|--------|------|
