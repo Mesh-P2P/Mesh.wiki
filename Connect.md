@@ -10,8 +10,7 @@
 A takes the role of the client, B the role of the server
 1. TLS Handshake without any certificates but signed by the server
 ## Config
-1. A sends a Config message containing (Bandwidth, Accepted Message Types, Min Version, Max Version, optionally its UUID and a signature of this message)
-2. B responds with (Bandwidth if lower, Possible Message Types, Version)
+refer to [Initializing a connection](Config#initializing-a-connection)
 
 ## Nodes accessible without Hole Punching
 The Node uses port 7575.
