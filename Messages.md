@@ -9,7 +9,7 @@
 |-----------|--------|---------|
 | Content   | Status | Message | 
 | Data type | UInt8  | UInt8   |
-## Config (Type 1)
+## [Config](../config) (Type 1)
 | Byte      | 0       | 1-n                |
 |-----------|---------|--------------------|
 | Content   | SubType | connection options |
