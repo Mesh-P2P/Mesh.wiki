@@ -56,7 +56,7 @@ Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL i
 | Data type | UInt8 | UUID     | UInt16 | UInt8   |              |
 
 If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0
-### [Connect](../Connect) (Type 4.0)
+### [Connect](connect) (Type 4.0)
 #### Request:
 | Byte      | 0       | 1-16 | 16-17  | 18-n |
 |-----------|---------|------|--------|------|
