@@ -10,10 +10,20 @@
 | Content   | Status | Message | 
 | Data type | UInt8  | UInt8   |
 ## Config (Type 1)
+| Byte      | 0       | 1-n                |
+|-----------|---------|--------------------|
+| Content   | SubType | connection options |
+| Data type | UInt8   | data from subtype  |
+### JSON config (Type 1.0)
 | Byte      | 0-n                |
 |-----------|--------------------|
 | Content   | connection options |
 | Data type | JSON               |
+### Distance (Type 1.1)
+| Byte      | 0-15 | 16                         |
+|-----------|------|----------------------------|
+| Content   | UUID | Distance (FF for disabled) |
+| Data type | UUID | UInt8                      |
 ## Response (Type 2)
 | Byte      | 0-n     |
 |-----------|---------|
@@ -28,13 +38,6 @@ if it responds to a forwarded message, the response is forwarded to the sender
 | Data type | UInt8 | boolean | UInt16 | UInt8   |              |
 
 Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0
-### Referral (Type 3.0) (respond = false)
-| Byte      | 0-15 | 16       | 17                          |
-|-----------|------|----------|-----------------------------|
-| Content   | UUID | Distance | remove (if exists its true) |
-| Data type | UUID | UInt8    | boolean                     |
-
-Distance increases each hop
 ## Route (Type 4)
 | Byte      | 0     | 1-16     | 17-18  | 19      | 10-n         |
 |-----------|-------|----------|--------|---------|--------------|
