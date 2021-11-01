@@ -1,14 +1,14 @@
 # Default
 ## All (except response)
-| Byte      | 0      | 1     | 2     | 3-n       |
+| Byte      | 0-1    | 2     | 3     | 4-n       |
 |-----------|--------|-------|-------|-----------|
 | Content   | Length | ID    | Type  | Type Data |
-| Data type | UInt8  | UInt8 | UInt8 |           |
+| Data type | UInt16 | UInt8 | UInt8 |           |
 ## Response
-| Byte      | 0      | 1                          | 2-n     |
+| Byte      | 0-1    | 2                          | 3-n     |
 |-----------|--------|----------------------------|---------|
 | Content   | Length | ID of Message responded to | Message | 
-| Data type | UInt8  | UInt8                      |         |
+| Data type | UInt16 | UInt8                      |         |
 
 if it responds to a forwarded message, the response is forwarded to the sender 
 ## Direct (Type 0)
@@ -49,10 +49,10 @@ if it responds to a forwarded message, the response is forwarded to the sender
 | Content   | TTL   | SubType | SubType Data |
 | Data type | UInt8 | UInt8   |              |
 #### Response:
-| Byte      | 0                    | 1-n        | n-(n+1)              | n-m        |...|
+| Byte      | 0-1                  | 2-n        | n-(n+2)              | (n+2)-m    |...|
 |-----------|----------------------|------------|----------------------|------------|---|
 | Content   | Length of response a | Response a | Length of response b | Response b |...|
-| Data type | UInt8                | Response   | UInt8                | Response   |...|
+| Data type | UInt16               | Response   | UInt16               | Response   |...|
 
 Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0.
 A node responds with all unique response it got plus its own.
@@ -64,10 +64,10 @@ If the same message is received a short time after the first time getting it (ha
 | Content   | TTL   | Receiver | SubType | SubType Data |
 | Data type | UInt8 | UUID     | UInt8   |              |
 #### Response:
-| Byte      | 0                    | 1-n        | n-(n+1)              | n-m        |...|
+| Byte      | 0-1                  | 2-n        | n-(n+2)              | (n+2)-m    |...|
 |-----------|----------------------|------------|----------------------|------------|---|
 | Content   | Length of response a | Response a | Length of response b | Response b |...|
-| Data type | UInt8                | Response   | UInt8                | Response   |...|
+| Data type | UInt16               | Response   | UInt16               | Response   |...|
 
 If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0.
 An empty response means that TTL reached 0 before getting to the Receiver, a node responds with all unique response it got.
