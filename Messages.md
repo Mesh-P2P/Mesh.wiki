@@ -1,9 +1,9 @@
 # Default
 ## All (except response)
-| Byte      | 0-1    | 2     | 3     | 4-n       |
-|-----------|--------|-------|-------|-----------|
-| Content   | Length | ID    | Type  | Type Data |
-| Data type | UInt16 | UInt8 | UInt8 |           |
+| Byte      | 0-1                 | 2     | 3     | 4-n       |
+|-----------|---------------------|-------|-------|-----------|
+| Content   | Length of Type Data | ID    | Type  | Type Data |
+| Data type | UInt16              | UInt8 | UInt8 |           |
 ## Response
 | Byte      | 0-1    | 2                          | 3-n     |
 |-----------|--------|----------------------------|---------|
