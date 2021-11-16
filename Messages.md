@@ -4,29 +4,29 @@
 |-----------|---------------------|-------|-------|-----------|
 | Content   | Length of Type Data | ID    | Type  | Type Data |
 | Data type | UInt16              | UInt8 | UInt8 |           |
-## Response
-| Byte      | 0-1    | 2                          | 3-n     |
-|-----------|--------|----------------------------|---------|
-| Content   | Length | ID of Message responded to | Message | 
-| Data type | UInt16 | UInt8                      |         |
+## Response (Type 0)
+| Byte      | 0-n     |
+|-----------|---------|
+| Content   | Message | 
+| Data type |         |
 
 if it responds to a forwarded message, the response is forwarded to the sender 
-## Direct (Type 0)
+## Direct (Type 1)
 | Byte      | 0      | 1-n     |
 |-----------|--------|---------|
 | Content   | Status | Message | 
 | Data type | UInt8  |         |
-## [Config](config) (Type 1)
+## [Config](config) (Type 2)
 | Byte      | 0       | 1-n                |
 |-----------|---------|--------------------|
 | Content   | SubType | connection options |
 | Data type | UInt8   | data from subtype  |
-### JSON config (Type 1.0)
+### JSON config (Type 2.0)
 | Byte      | 0-n                |
 |-----------|--------------------|
 | Content   | connection options |
 | Data type | JSON               |
-### Distance (Type 1.1)
+### Distance (Type 2.1)
 | Byte      | 0-15 | 16                        |
 |-----------|------|---------------------------|
 | Content   | UUID | Distance (FF for removed) |
@@ -42,7 +42,7 @@ if it responds to a forwarded message, the response is forwarded to the sender
 |-----------|----------|
 | Content   | Distance |
 | Data type | UInt8    |
-## Broadcast (Type 2)
+## Broadcast (Type 3)
 #### Request:
 | Byte      | 0     | 1       | 2-n          |
 |-----------|-------|---------|--------------|
@@ -57,7 +57,7 @@ if it responds to a forwarded message, the response is forwarded to the sender
 Broadcasts are forwarded to all contacts with a decremented TTL as long as TTL is bigger than 0.
 A node responds with all unique response it got plus its own.
 If the same message is received a short time after the first time getting it (has the same hash), it is ignored (empty response)
-## Route (Type 3)
+## Route (Type 4)
 #### Request:
 | Byte      | 0     | 1-16     | 17      | 18-n         |
 |-----------|-------|----------|---------|--------------|
@@ -72,7 +72,7 @@ If the same message is received a short time after the first time getting it (ha
 If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0.
 An empty response means that TTL reached 0 before getting to the Receiver, a node responds with all unique response it got.
 If the same message is received a short time after the first time getting it (has the same hash), it is ignored (empty response)
-### [Connect](connect) (Type 3.0)
+### [Connect](connect) (Type 4.0)
 **encrypted with RSA**
 #### Request:
 | Byte      | 0       | 1-16 | 16-17  | 18-n |
@@ -84,7 +84,7 @@ If the same message is received a short time after the first time getting it (ha
 |-----------|--------|-----|
 | Content   | Port   | IP  |
 | Data type | UInt16 | IP  |
-### Contact Request (Type 3.1)
+### Contact Request (Type 4.1)
 **encrypted with preshared key**
 #### Request:
 | Byte      | 0-15 | 16-n       |
@@ -113,7 +113,7 @@ If the same message is received a short time after the first time getting it (ha
 | Content   | IP      | 
 | Data type | IPv6    |
 # Officially recognized types of various Mesh-based programs/standards
-## Tunnel (Type 4)
+## Tunnel (Type 5)
 | Byte      | 0     | 1-16     | 2-3    | 4-n     |
 |-----------|-------|----------|--------|---------|
 | Content   | TTL   | Receiver | ID     | Packet  |
