@@ -31,7 +31,7 @@ if it responds to a forwarded message, the response is forwarded to the sender
 |-----------|------|---------------------------|
 | Content   | UUID | Distance (FF for removed) |
 | Data type | UUID | UInt8                     |
-### Distance without self (Type 1.2)
+### Distance without self (Type 2.2)
 #### Request:
 | Byte      | 0-15 |
 |-----------|------|
