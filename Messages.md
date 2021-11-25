@@ -75,10 +75,10 @@ If the same message is received a short time after the first time getting it (ha
 ### [Connect](connect) (Type 4.0)
 **encrypted with RSA**
 #### Request:
-| Byte      | 0       | 1-16 | 16-17  | 18-n |
-|-----------|---------|------|--------|------|
-| Content   | Type    | UUID | Port   | IP   |
-| Data type | UInt8   | UUID | UInt16 | IP   |
+| Byte      | 0-15 | 16-17  | 18-n |
+|-----------|------|--------|------|
+| Content   | UUID | Port   | IP   |
+| Data type | UUID | UInt16 | IP   |
 #### Response:
 | Byte      | 0-1    | 2-n |
 |-----------|--------|-----|
