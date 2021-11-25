@@ -5,17 +5,17 @@
 | Content   | Length of Type Data | ID    | Type  | Type Data |
 | Data type | UInt16              | UInt8 | UInt8 |           |
 ## Response (Type 0)
-| Byte      | 0-n     |
-|-----------|---------|
-| Content   | Message | 
-| Data type |         |
-
-if it responds to a forwarded message, the response is forwarded to the sender 
-## Direct (Type 1)
 | Byte      | 0      | 1-n     |
 |-----------|--------|---------|
 | Content   | Status | Message | 
 | Data type | UInt8  |         |
+
+if it responds to a forwarded message, the response is forwarded to the sender 
+## Direct (Type 1)
+| Byte      | 0-n     |
+|-----------|---------|
+| Content   | Message | 
+| Data type |         |
 ## [Config](config) (Type 2)
 | Byte      | 0       | 1-n                |
 |-----------|---------|--------------------|
