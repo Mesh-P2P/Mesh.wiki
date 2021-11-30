@@ -5,10 +5,10 @@
 | Content   | Length of Type Data | ID    | Type  | Type Data |
 | Data type | UInt16              | UInt8 | UInt8 |           |
 ## Response (Type 0)
-| Byte      | 0      | 1-n     |
-|-----------|--------|---------|
-| Content   | Status | Message | 
-| Data type | UInt8  |         |
+| Byte      | 0-n     |
+|-----------|---------|
+| Content   | Message | 
+| Data type |         |
 
 if it responds to a forwarded message, the response is forwarded to the sender 
 ## Direct (Type 1)
@@ -68,6 +68,11 @@ If the same message is received a short time after the first time getting it (ha
 |-----------|----------------------|------------|----------------------|------------|---|
 | Content   | Length of response a | Response a | Length of response b | Response b |...|
 | Data type | UInt16               | Response   | UInt16               | Response   |...|
+##### Individual Response
+| Byte      | 0      |
+|-----------|--------|
+| Content   | Status |
+| Data type | UInt8  |
 
 If the receiver is a connected contact, this is forwarded to it, else if it has a referral entry this is forwarded to them, otherwise it's forwarded to all connected contacts with TTL decremented as long TTL is bigger than 0.
 An empty response means that TTL reached 0 before getting to the Receiver, a node responds with all unique response it got.
