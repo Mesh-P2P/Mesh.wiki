@@ -68,7 +68,7 @@ If the same message is received a short time after the first time getting it (ha
 |-----------|----------------------|------------|----------------------|------------|---|
 | Content   | Length of response a | Response a | Length of response b | Response b |...|
 | Data type | UInt16               | Response   | UInt16               | Response   |...|
-##### Individual Response
+##### Individual Response on failure
 | Byte      | 0      |
 |-----------|--------|
 | Content   | Status |
@@ -118,15 +118,12 @@ If the same message is received a short time after the first time getting it (ha
 | Content   | IP      | 
 | Data type | IPv6    |
 # Status
-2xx means success
-1xx means failure
 | Status | Meaning                             |
 |--------|-------------------------------------|
-| 200    | general success                     |
-| 100    | general failure                     |
-| 101    | Not reachable (for Route/Broadcast) | 
-| 102    | unsupported message type            |
-| 103    | Unauthenticated                     |
+| 0      | general failure                     |
+| 1      | Not reachable (for Route/Broadcast) | 
+| 2      | unsupported message type            |
+| 3      | Unauthenticated                     |
 # Officially recognized types of various Mesh-based programs/standards
 ## Tunnel (Type 5)
 | Byte      | 0     | 1-16     | 2-3    | 4-n     |
